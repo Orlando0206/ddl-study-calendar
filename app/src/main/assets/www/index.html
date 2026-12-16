@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EFE4">
+  <meta name="color-scheme" content="light">
+  <title>DDL</title>
+  <meta name="description" content="DDL countdown and daily task tracker">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="boot-screen" id="bootScreen" aria-hidden="true">
+      <span class="boot-title">DDL</span>
+      <span class="boot-hourglass">⏳</span>
+    </div>
+
+    <header class="app-header">
+      <div class="header-top">
+        <h1 class="app-title">DDL</h1>
+        <div class="countdown" id="countdownBox" aria-label="Days left">
+          <span class="countdown-icon" aria-hidden="true">⏳</span>
+          <span class="countdown-value" id="countdownValue">75</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <p class="date-range" id="dateRange">Dec 16, 2026 — Feb 28, 2027</p>
+        <time class="clock" id="currentTime" aria-label="Current time">09:30am</time>
+      </div>
+    </header>
+
+    <main class="calendar-section">
+      <section class="calendar-card" aria-label="Calendar">
+        <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+        <div class="calendar-wrap" id="calendarWrap">
+          <div class="calendar-grid" id="calendarGrid" role="group" aria-label="December 16, 2026 to February 28, 2027"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="progress-card" aria-label="Progress">
+      <div class="progress-list" id="progressList"></div>
+      <div class="sci-row">
+        <label class="task-label" for="sciInput">SCI</label>
+        <input class="sci-input" id="sciInput" type="text" placeholder="——" maxlength="80"
+               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+               enterkeyhint="done" aria-label="SCI progress">
+      </div>
+      <div class="avg-row">
+        <span class="task-label" id="avgLabel">Avg</span>
+        <span class="avg-value" id="avgValue" aria-labelledby="avgLabel">3</span>
+      </div>
+    </section>
+
+    <span class="visually-hidden" id="liveStatus" aria-live="polite"></span>
+
+    <div class="sheet-layer" id="sheetLayer" hidden>
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+      <section class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+        <div class="sheet-grip" aria-hidden="true"></div>
+
+        <header class="sheet-head">
+          <h2 id="sheetTitle">Wed, Dec 16, 2026</h2>
+          <button class="icon-button" id="sheetClose" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+
+        <div class="sheet-body" id="sheetBody">
+          <div class="status-options" role="group" aria-label="Day status">
+            <button class="status-option" type="button" data-status="done" aria-pressed="false" aria-label="On track">
+              <span class="status-art" aria-hidden="true">
+                <svg class="status-shape" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.2"/></svg>
+                <span class="status-emoji">✅</span>
+              </span>
+            </button>
+            <button class="status-option" type="button" data-status="postponed" aria-pressed="false" aria-label="Postponed">
+              <span class="status-art" aria-hidden="true">
+                <svg class="status-shape" viewBox="0 0 44 40"><path d="M22 4.5 L41 34 H3 Z"/></svg>
+                <span class="status-emoji">⏸️</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="important-card" id="importantCard">
+            <button class="wave-toggle" id="waveSwitch" type="button" role="switch" aria-checked="false" aria-label="Important note">
+              <span class="wave-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 12"><path d="M2 6.5 C5.2 2.5 8.2 2.5 11.4 6.5 S17.8 10.5 21 6.5 S27.4 2.5 30.6 6.5 S36.2 10.5 38.8 6.5"/></svg>
+              </span>
+              <span class="note-emoji" aria-hidden="true">📝</span>
+              <span class="toggle" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            </button>
+
+            <div class="note-area" id="noteArea" hidden>
+              <div class="tag-options" id="tagOptions" role="radiogroup" aria-label="Tag"></div>
+              <textarea class="note-input" id="noteInput" rows="2" maxlength="300"
+                        aria-label="Note" placeholder="Add a note..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sheet-foot">
+          <p class="autosave-note"><span aria-hidden="true">💾</span> Autosaved</p>
+          <button class="button-primary" id="sheetDone" type="button">Done</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

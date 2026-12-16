@@ -1,0 +1,38 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk.idsig
+
+# Machine-specific SDK path
+/local.properties
+
+# Android Studio / IDE files
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# Signing material (never commit)
+/keystore.properties
+/signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Logs
+*.log
+
+# APKs are distributed via GitHub Releases
+*.apk

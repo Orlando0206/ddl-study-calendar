@@ -1,0 +1,13 @@
+# Optional. Android Studio normally creates local.properties automatically.
+# If you build from the command line, you can either set ANDROID_HOME /
+# ANDROID_SDK_ROOT in your shell, or copy this file to local.properties and
+# point sdk.dir at your Android SDK installation.
+#
+# Windows (note the escaped backslashes and colon):
+# sdk.dir=C\:\\Users\\<user>\\AppData\\Local\\Android\\Sdk
+#
+# macOS:
+# sdk.dir=/Users/<user>/Library/Android/sdk
+#
+# Linux:
+# sdk.dir=/home/<user>/Android/Sdk
